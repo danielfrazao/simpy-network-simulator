@@ -1,0 +1,10 @@
+{
+  "simulation": {"area_width": 1000, "area_height": 1000, "sensing_radius": 100, "sim_time": 60, "time_step": 5, "grid_resolution": 10},
+  "radio": {"name": "wifi", "params": {"scenario": "pico"}},
+  "traffic": {"name": "poisson", "params": {"rate_pps": 2.0, "size_bytes": 100}},
+  "mac": {"retry_limit": 7, "queue_limit": 50, "policy": "proportional_fair"},
+  "energy": {
+    "battery": {"capacity_mah": 3000, "voltage_v": 3.0},
+    "power_saving": {"name": "none"}
+  }
+}

@@ -27,18 +27,7 @@ except ImportError:  # use the SimPy source of this repository if not installed
 from coverage import coverage_ratio
 from node import Node, create_static_nodes
 from radio import RadioProfile, available_radios, create_radio
-
-
-@dataclass(frozen=True)
-class SimulationConfig:
-    """Fixed scenario parameters (not exposed on the command line)."""
-
-    area_width: float = 100.0  # m
-    area_height: float = 100.0  # m
-    sensing_radius: float = 10.0  # m
-    sim_time: float = 100.0  # s
-    time_step: float = 1.0  # s
-    grid_resolution: float = 1.0  # m
+from settings import SimulationConfig
 
 
 @dataclass
