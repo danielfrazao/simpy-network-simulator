@@ -18,3 +18,18 @@ dist/
 docs/_build/
 htmlcov/
 .mypy_cache
+
+# Virtual environments and tooling
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# sdist artifacts
+/PKG-INFO
+/setup.cfg
+
+# Simulation results
+results/
