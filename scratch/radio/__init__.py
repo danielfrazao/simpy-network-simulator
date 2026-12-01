@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from .base import RadioProfile
 from .cellular_iot import CoverageClass, LTEMProfile, NBIoTProfile
+from .fading import FadingProcess
 from .nr5g import NR5GProfile
 from .o2i import O2IPenetration
 from .wifi_halow import WifiHaLowProfile
@@ -67,6 +68,7 @@ def create_radio(name: str, **kwargs) -> RadioProfile:
 __all__ = [
     'CELLULAR',
     'CoverageClass',
+    'FadingProcess',
     'LTEMProfile',
     'NBIoTProfile',
     'NR5GProfile',
