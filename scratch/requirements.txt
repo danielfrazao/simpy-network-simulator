@@ -1,0 +1,6 @@
+simpy>=4.1
+numpy
+matplotlib
+pytest
+# optional: YAML settings files
+# pyyaml
