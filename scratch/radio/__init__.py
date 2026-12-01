@@ -9,6 +9,8 @@ Usage:
 Registered names:
     wifi  - Wi-Fi HaLow (IEEE 802.11ah)
     5g    - 5G NR (3GPP TR 38.901)
+    nbiot - NB-IoT (3GPP Rel-13)
+    ltem  - LTE-M (3GPP Rel-13)
 
 To add a new technology: subclass ``RadioProfile`` (see ``base.py``)
 and call ``register_radio('name', MyProfile)``.
@@ -17,6 +19,7 @@ and call ``register_radio('name', MyProfile)``.
 from __future__ import annotations
 
 from .base import RadioProfile
+from .cellular_iot import CoverageClass, LTEMProfile, NBIoTProfile
 from .nr5g import NR5GProfile
 from .o2i import O2IPenetration
 from .wifi_halow import WifiHaLowProfile
@@ -24,7 +27,12 @@ from .wifi_halow import WifiHaLowProfile
 _REGISTRY: dict[str, type[RadioProfile]] = {
     'wifi': WifiHaLowProfile,
     '5g': NR5GProfile,
+    'nbiot': NBIoTProfile,
+    'ltem': LTEMProfile,
 }
+
+# technologies with a central scheduler (cellular) vs. contention (Wi-Fi)
+CELLULAR = ('5g', 'nbiot', 'ltem')
 
 
 def register_radio(name: str, profile_cls: type[RadioProfile]) -> None:
@@ -57,6 +65,10 @@ def create_radio(name: str, **kwargs) -> RadioProfile:
 
 
 __all__ = [
+    'CELLULAR',
+    'CoverageClass',
+    'LTEMProfile',
+    'NBIoTProfile',
     'NR5GProfile',
     'O2IPenetration',
     'RadioProfile',
